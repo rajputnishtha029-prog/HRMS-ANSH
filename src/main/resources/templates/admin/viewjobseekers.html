@@ -12,6 +12,7 @@
 			<th>Experience</th>
 			<th>Key Skills</th>
 			<th>Reg Date</th>
+			<th>Resume</th>
 		</tr>
 		<tr th:each="j:${js}">
 			<td th:text="${j.name}"></td>
@@ -22,10 +23,12 @@
 			<td th:text="${j.experience}"></td>
 			<td th:text="${j.keyskills}"></td>
 			<td th:text="${j.regdate}"></td>
+			<td>
+				<a th:if="${j.resume != null}" th:href="@{/admin/resume(email=${j.emailaddress})}" class="btn btn-sm btn-primary">Download</a>
+				<span th:if="${j.resume == null}">Not uploaded</span>
+			</td>
 		</tr>
-		
 	</table>
-
  </main>
 </body>
 </html>

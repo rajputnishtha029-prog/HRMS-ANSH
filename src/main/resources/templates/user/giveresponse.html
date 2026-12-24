@@ -6,12 +6,12 @@
 		<p th:text="${msg}" style="color:green;text-align:center;"></p>
 	</div>
 	<hr/>
-	<form class="form-group" method="post" th:object="${rdto}">
+	<form class="form-group" method="post" th:action="@{/user/giveresponse}" th:object="${rdto}">
 		<table class="table table-bordered" style="width:50%; margin:auto;">
 			<tr>
 				<td>Select Response Type</td>
 				<td>
-					<select class="form-control" th:field="${rdto.responsetype}">
+					<select class="form-control" th:field="*{responseType}">
 						<option value="feed">Feedback</option>
 						<option value="comp">Complaint</option>
 					</select>
@@ -20,13 +20,13 @@
 			<tr>
 				<td>Enter Subject</td>
 				<td>
-					<input type="text" th:field="${rdto.subject}" class="form-control" required/>
+					<input type="text" th:field="*{subject}" class="form-control" required/>
 				</td>
 			</tr>
 			<tr>
 				<td>Enter Response Text</td>
 				<td>
-					<textarea th:field="${rdto.responsetext}" class="form-control" required></textarea>
+					<textarea th:field="*{responsetext}" class="form-control" required></textarea>
 				</td>
 			</tr>
 			<tr>
@@ -35,7 +35,6 @@
 					<button type="submit" class="btn btn-success">Submit</button>
 				</td>
 			</tr>
-			
 		</table>
 	</form>
  </main>

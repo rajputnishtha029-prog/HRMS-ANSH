@@ -1,77 +1,61 @@
 <html lang="en" th:replace="~{base::Layout(~{::main})}">
-	<body>
-		<main>
-			<h2 style="color:blue;text-align:center;">Job Seeker Registration</h2>
-			<div th:if="${msg}">
-				<p style="color:green;text-align:center" th:text="${msg}"></p>
-				
-			</div>
-			<form class="form-group" method="post" th:object="${jdto}">
-				<table class="table table-bordered" style="margin:auto; width:50%;">
-					<tr>
-						<td>Enter Name</td>
-						<td>
-							<input type="text" th:field="${jdto.name}" class="form-control" required/>
-						</td>
-					</tr>
-					<tr>
-						<td>Select Gender</td>
-						<td>
-							<input type="radio" th:field="${jdto.gender}" value="Male" class="form-check-input"/>Male
-							<input type="radio" th:field="${jdto.gender}" value="Female" class="form-check-input"/>Female
-						</td>
-					</tr>
-					<tr>
-						<td>Enter Address</td>
-						<td>
-							<textarea th:field="${jdto.address}"required class="form-control"></textarea>
-						</td>
-					</tr>
-					<tr>
-						<td>Enter Contact No</td>
-						<td>
-							<input type="number" th:field="${jdto.contactno}" required class="form-control"/>
-						</td>
-					</tr>
-					<tr>
-						<td>Enter Email Address</td>
-						<td>
-							<input type="email" th:field="${jdto.emailaddress}" required class="form-control"/>
-						</td>
-					</tr>
-					<tr>
-						<td>Enter Qualification</td>
-						<td>
-							<input type="text" th:field="${jdto.qualification}" required class="form-control"/>
-						</td>
-					</tr>
-					<tr>
-						<td>Enter Experiense</td>
-						<td>
-							<input type="text" th:field="${jdto.experience}" required class="form-control"/>
-						</td>
-					</tr>
-					<tr>
-						<td>Enter Key Skills</td>
-						<td>
-							<input type="text" th:field="${jdto.keyskills}" required class="form-control"/>
-						</td>
-					</tr>
-					<tr>
-						<td>Enter Password</td>
-						<td>
-							<input type="password" th:field="${jdto.password}" required class="form-control"/>
-						</td>
-					</tr>
-					<tr>
-						<td>
-							<button type="submit" class="btn btn-success">Registration</button>
-						</td>
-					</tr>
-					
-				</table>
-				
-			</form>
-		</main>
-	</body>
+<body>
+<main>
+	<h2 style="color:blue;text-align:center;">Job Seeker Registration</h2>
+	<div th:if="${msg}">
+		<p style="color:green;text-align:center" th:text="${msg}"></p>
+	</div>
+	<form class="form-group" method="post" th:action="@{/registration}" th:object="${jdto}" enctype="multipart/form-data">
+		<table class="table table-bordered" style="margin:auto; width:50%;">
+			<tr>
+				<td>Enter Name</td>
+				<td><input type="text" th:field="*{name}" class="form-control" required/></td>
+			</tr>
+			<tr>
+				<td>Select Gender</td>
+				<td>
+					<input type="radio" th:field="*{gender}" value="Male" class="form-check-input" required/> Male
+					<input type="radio" th:field="*{gender}" value="Female" class="form-check-input"/> Female
+				</td>
+			</tr>
+			<tr>
+				<td>Enter Address</td>
+				<td><textarea th:field="*{address}" class="form-control" required></textarea></td>
+			</tr>
+			<tr>
+				<td>Enter Contact No</td>
+				<td><input type="tel" th:field="*{contactno}" class="form-control" pattern="[0-9]{10}" maxlength="10" title="10 digit number daalo" required/></td>
+			</tr>
+			<tr>
+				<td>Enter Email Address</td>
+				<td><input type="email" th:field="*{emailaddress}" class="form-control" required/></td>
+			</tr>
+			<tr>
+				<td>Enter Qualification</td>
+				<td><input type="text" th:field="*{qualification}" class="form-control" required/></td>
+			</tr>
+			<tr>
+				<td>Enter Experience</td>
+				<td><input type="text" th:field="*{experience}" class="form-control" required/></td>
+			</tr>
+			<tr>
+				<td>Enter Key Skills</td>
+				<td><input type="text" th:field="*{keyskills}" class="form-control" required/></td>
+			</tr>
+			<tr>
+				<td>Enter Password</td>
+				<td><input type="password" th:field="*{password}" class="form-control" minlength="6" required/></td>
+			</tr>
+			<tr>
+				<td>Upload Resume (PDF, max 2MB)</td>
+				<td><input type="file" name="resume" accept=".pdf" class="form-control" required/></td>
+			</tr>
+			<tr>
+				<td></td>
+				<td><button type="submit" class="btn btn-success">Register</button></td>
+			</tr>
+		</table>
+	</form>
+</main>
+</body>
 </html>

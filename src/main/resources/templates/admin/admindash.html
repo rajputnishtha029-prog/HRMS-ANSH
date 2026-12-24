@@ -2,6 +2,28 @@
 <body>
  <main>
  	<h1>Admin Dashboard</h1>
+	<div class="row text-center mt-4">
+		<div class="col card p-3 m-2">
+			<h5>Job Seekers</h5>
+			<h2 th:text="${seekers}"></h2>
+		</div>
+		<div class="col card p-3 m-2">
+			<h5>Jobs</h5>
+			<h2 th:text="${jobs}"></h2>
+		</div>
+		<div class="col card p-3 m-2">
+			<h5>Enquiries</h5>
+			<h2 th:text="${enquiries}"></h2>
+		</div>
+		<div class="col card p-3 m-2">
+			<h5>Complaints</h5>
+			<h2 th:text="${complaints}"></h2>
+		</div>
+		<div class="col card p-3 m-2">
+			<h5>Feedback</h5>
+			<h2 th:text="${feedbacks}"></h2>
+		</div>
+	</div>
  </main>
 </body>
 </html>
