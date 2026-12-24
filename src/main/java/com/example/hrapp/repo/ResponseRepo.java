@@ -8,6 +8,8 @@ import com.example.hrapp.model.Response;
 
 public interface ResponseRepo extends JpaRepository<Response, Integer>{
 
-	List<Response> findByResponseType(String string);
+	List<Response> findByResponseType(String responseType);
+
+	long countByResponseType(String responseType);
 
 }

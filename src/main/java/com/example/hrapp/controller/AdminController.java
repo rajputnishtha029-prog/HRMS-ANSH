@@ -36,12 +36,16 @@ public class AdminController {
 	JobInfoRepo jrepo;
 	
 	@GetMapping("/admin/admindash")
-	public String showAdminDash(HttpSession session, RedirectAttributes attrib) {
-		
+	public String showAdminDash(HttpSession session, RedirectAttributes attrib, Model model) {
 		if(session.getAttribute("admin")==null) {
 			attrib.addFlashAttribute("msg", "First do login!!");
 			return "redirect:/adminlogin";
 		}
+		model.addAttribute("seekers", jsrepo.count());
+		model.addAttribute("jobs", jrepo.count());
+		model.addAttribute("enquiries", erepo.count());
+		model.addAttribute("complaints", rrepo.countByResponseType("comp"));
+		model.addAttribute("feedbacks", rrepo.countByResponseType("feed"));
 		return "/admin/admindash";
 	}
 	@GetMapping("/admin/logout")
@@ -63,7 +67,6 @@ public class AdminController {
 		List<JobSeeker> js=jsrepo.findAll();
 		model.addAttribute("js", js);
 		return "/admin/viewjobseekers";
-		
 	}
 	@GetMapping("/admin/viewenquiries")
 	public String viewEnquiries(HttpSession session, RedirectAttributes attrib, Model model) {
@@ -119,7 +122,7 @@ public class AdminController {
 		ji.setSalary(jdto.getSalary());
 		ji.setLastdate(jdto.getLastdate());
 		Date dt=new Date();
-		SimpleDateFormat df=new SimpleDateFormat("dd-Mm-yyyy");
+		SimpleDateFormat df=new SimpleDateFormat("dd-MM-yyyy");
 		String posteddate=df.format(dt);
 		ji.setPosteddate(posteddate);
 		jrepo.save(ji);
@@ -135,5 +138,26 @@ public class AdminController {
 		List<JobInfo> ji=jrepo.findAll();
 		model.addAttribute("ji", ji);
 		return "/admin/viewpostedjobs";
+		
+	}
+	@GetMapping("/admin/resume")
+	public org.springframework.http.ResponseEntity<org.springframework.core.io.Resource> downloadResume(
+			@org.springframework.web.bind.annotation.RequestParam("email") String email, HttpSession session) {
+		if(session.getAttribute("admin")==null) {
+			return org.springframework.http.ResponseEntity.status(401).build();
+		}
+		JobSeeker js=jsrepo.findById(email).orElse(null);
+		if(js==null || js.getResume()==null) {
+			return org.springframework.http.ResponseEntity.notFound().build();
+		}
+		org.springframework.core.io.Resource file=
+				new org.springframework.core.io.FileSystemResource(java.nio.file.Paths.get("resumes", js.getResume()));
+		if(!file.exists()) {
+			return org.springframework.http.ResponseEntity.notFound().build();
+		}
+		return org.springframework.http.ResponseEntity.ok()
+				.header("Content-Disposition", "attachment; filename=\"resume.pdf\"")
+				.contentType(org.springframework.http.MediaType.APPLICATION_PDF)
+				.body(file);
 	}
 }

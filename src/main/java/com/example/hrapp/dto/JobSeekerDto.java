@@ -1,4 +1,5 @@
 package com.example.hrapp.dto;
+import org.springframework.web.multipart.MultipartFile;
 
 public class JobSeekerDto {
 	private String name;
@@ -71,6 +72,12 @@ public class JobSeekerDto {
 	public void setPassword(String password) {
 		this.password = password;
 	}
-	
+	private MultipartFile resume;
+	public MultipartFile getResume() {
+		return resume;
+	}
+	public void setResume(MultipartFile resume) {
+		this.resume = resume;
+	}
 	
 }

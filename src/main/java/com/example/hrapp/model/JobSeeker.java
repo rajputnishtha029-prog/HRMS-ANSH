@@ -90,5 +90,12 @@ public class JobSeeker {
 	public void setPassword(String password) {
 		this.password = password;
 	}
-
+	@Column(length = 100)
+	private String resume;
+	public String getResume() {
+		return resume;
+	}
+	public void setResume(String resume) {
+		this.resume = resume;
+	}
 }

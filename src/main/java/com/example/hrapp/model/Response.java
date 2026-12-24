@@ -20,7 +20,7 @@ public class Response {
 	private String contactno;
 	@Column(length = 50)
 	private String emailaddress;
-	@Column(length = 50)
+	@Column(name = "responsetype", length = 50)
 	private String responseType;
 	@Column(length = 100)
 	private String subject;

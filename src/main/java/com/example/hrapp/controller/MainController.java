@@ -71,7 +71,21 @@ public class MainController {
 		return "redirect:/contact";
 	}
 	@PostMapping("/registration")
-	public String saveJobSeeker(@ModelAttribute JobSeekerDto jdto, RedirectAttributes attrib) {
+	public String saveJobSeeker(@ModelAttribute JobSeekerDto jdto, RedirectAttributes attrib) throws java.io.IOException {
+		if(jsrepo.existsById(jdto.getEmailaddress())) {
+			attrib.addFlashAttribute("msg", "Email already registered!");
+			return "redirect:/registration";
+		}
+		var file=jdto.getResume();
+		if(file==null || file.isEmpty() || !file.getOriginalFilename().toLowerCase().endsWith(".pdf")) {
+			attrib.addFlashAttribute("msg", "Please upload resume in PDF format");
+			return "redirect:/registration";
+		}
+		String filename=java.util.UUID.randomUUID()+".pdf";
+		java.nio.file.Path folder=java.nio.file.Paths.get("resumes");
+		java.nio.file.Files.createDirectories(folder);
+		java.nio.file.Files.copy(file.getInputStream(), folder.resolve(filename));
+
 		JobSeeker js=new JobSeeker();
 		js.setName(jdto.getName());
 		js.setGender(jdto.getGender());
@@ -82,13 +96,11 @@ public class MainController {
 		js.setExperience(jdto.getExperience());
 		js.setKeyskills(jdto.getKeyskills());
 		js.setPassword(jdto.getPassword());
-		Date dt=new Date();
-		SimpleDateFormat df=new SimpleDateFormat("dd/MM/yyyy");
-		String regdate=df.format(dt);
-		js.setRegdate(regdate);
+		js.setResume(filename);
+		js.setRegdate(new SimpleDateFormat("dd/MM/yyyy").format(new Date()));
 		jsrepo.save(js);
 		attrib.addFlashAttribute("msg", "Jobseeker details is saved successfully");
-		return"redirect:/registration";
+		return "redirect:/registration";
 	}
 	@PostMapping("/login")
 	public String loginUser(HttpServletRequest request, RedirectAttributes attrib, HttpSession session) {
