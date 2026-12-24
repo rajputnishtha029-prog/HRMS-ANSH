@@ -57,7 +57,7 @@ public class UserController {
 			attrib.addFlashAttribute("msg", "First do login!!");
 			return "redirect:/login";
 		}
-		return "/user/changepwd";
+		return "user/changepwd";
 	}
 	
 	@PostMapping("/user/changepwd")
@@ -69,14 +69,14 @@ public class UserController {
 		String oldpassword=request.getParameter("oldpassword");
 		String newpassword=request.getParameter("newpassword");
 		String confirmpassword=request.getParameter("confirmpassword");
-		if(!newpassword.equals(confirmpassword)) {
-			attrib.addFlashAttribute("msg", "Newpassword and confirmpassword are not matched!!");
-			return "redirect:/user/changepwd";
+		if (newpassword == null || !newpassword.equals(confirmpassword)) {
+		    attrib.addFlashAttribute("msg", "Newpassword and confirmpassword are not matched!!");
+		    return "redirect:/user/changepwd";
 		}
-		JobSeeker js=(JobSeeker)session.getAttribute("user");
-		if(!oldpassword.equals(js.getPassword())) {
-			attrib.addFlashAttribute("msg", "oldpassword is not matched!!");
-			return "redirect:/user/changepwd";
+		JobSeeker js = (JobSeeker) session.getAttribute("user");
+		if (oldpassword == null || !oldpassword.equals(js.getPassword())) {
+		    attrib.addFlashAttribute("msg", "oldpassword is not matched!!");
+		    return "redirect:/user/changepwd";
 		}
 		js.setPassword(newpassword);
 		jsrepo.save(js);
@@ -100,7 +100,7 @@ public class UserController {
 		}
 		ResponseDto rdto=new ResponseDto();
 		model.addAttribute("rdto", rdto);
-		return "/user/giveresponse";
+		return "user/giveresponse";
 	}
 	@PostMapping("/user/giveresponse")
 	public String saveResponse(HttpSession session, @ModelAttribute ResponseDto rdto, RedirectAttributes attrib) {
@@ -132,6 +132,6 @@ public class UserController {
 		}
 		List<JobInfo> ji=jrepo.findAll();
 		model.addAttribute("ji", ji);
-		return "/user/viewjobs";
+		return "user/viewjobs";
 	}
 }

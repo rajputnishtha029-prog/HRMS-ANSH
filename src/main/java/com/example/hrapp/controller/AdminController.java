@@ -46,7 +46,7 @@ public class AdminController {
 		model.addAttribute("enquiries", erepo.count());
 		model.addAttribute("complaints", rrepo.countByResponseType("comp"));
 		model.addAttribute("feedbacks", rrepo.countByResponseType("feed"));
-		return "/admin/admindash";
+		return "admin/admindash";
 	}
 	@GetMapping("/admin/logout")
 	public String logout(HttpSession session, RedirectAttributes attrib) {
@@ -66,7 +66,7 @@ public class AdminController {
 		}
 		List<JobSeeker> js=jsrepo.findAll();
 		model.addAttribute("js", js);
-		return "/admin/viewjobseekers";
+		return "admin/viewjobseekers";
 	}
 	@GetMapping("/admin/viewenquiries")
 	public String viewEnquiries(HttpSession session, RedirectAttributes attrib, Model model) {
@@ -76,7 +76,7 @@ public class AdminController {
 		}
 		List<Enquiry> enq=erepo.findAll();
 		model.addAttribute("enq", enq);
-		return "/admin/viewenquiries";
+		return "admin/viewenquiries";
 	}
 	@GetMapping("/admin/viewfeedbacks")
 	public String viewFeedbacks(HttpSession session, RedirectAttributes attrib, Model model) {
@@ -86,7 +86,7 @@ public class AdminController {
 		}
 		List<Response> res=rrepo.findByResponseType("feed");
 		model.addAttribute("res", res);
-		return "/admin/viewfeedbacks";
+		return "admin/viewfeedbacks";
 	}
 	@GetMapping("/admin/viewcomplaints")
 	public String viewComplaints(HttpSession session, RedirectAttributes attrib, Model model) {
@@ -96,7 +96,7 @@ public class AdminController {
 		}
 		List<Response> res=rrepo.findByResponseType("comp");
 		model.addAttribute("res", res);
-		return "/admin/viewcomplaints";
+		return "admin/viewcomplaints";
 	}
 	@GetMapping("/admin/addjob")
 	public String addJob(HttpSession session, RedirectAttributes attrib, Model model) {
@@ -106,7 +106,7 @@ public class AdminController {
 		}
 		JobInfoDto jdto=new JobInfoDto();
 		model.addAttribute("jdto", jdto);
-		return "/admin/addjob";
+		return "admin/addjob";
 	}
 	@PostMapping("/admin/addjob")
 	public String saveJob(HttpSession session, RedirectAttributes attrib, @ModelAttribute JobInfoDto jdto) {
@@ -137,7 +137,7 @@ public class AdminController {
 		}
 		List<JobInfo> ji=jrepo.findAll();
 		model.addAttribute("ji", ji);
-		return "/admin/viewpostedjobs";
+		return "admin/viewpostedjobs";
 		
 	}
 	@GetMapping("/admin/resume")
